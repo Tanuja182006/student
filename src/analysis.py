@@ -1,23 +1,27 @@
 import pandas as pd
 
-# Load the dataset
-data = pd.read_csv("../data/student_data.csv")
+# Create student dataset
+data = {
+    "Student_ID": [1, 2, 3, 4, 5],
+    "Name": ["Rahul", "Anu", "Kiran", "Priya", "Arun"],
+    "Maths": [85, 92, 65, 78, 55],
+    "Science": [90, 88, 70, 85, 60],
+    "English": [78, 95, 72, 89, 65]
+}
 
-# Display student information
+df = pd.DataFrame(data)
+
 print("Student Performance Analysis")
-print(data)
+display(df)
 
 # Calculate average marks
-data["Average"] = data[
-    ["Maths", "Science", "English"]
-].mean(axis=1)
+df["Average"] = df[["Maths", "Science", "English"]].mean(axis=1)
 
-# Display average marks
-print("\nAverage Marks:")
-print(data[["Name", "Average"]])
+print("Average Marks:")
+display(df[["Name", "Average"]])
 
-# Find the topper
-topper = data.loc[data["Average"].idxmax()]
+# Find topper
+topper = df.loc[df["Average"].idxmax()]
 
-print("\nTopper:", topper["Name"])
-print("Average:", topper["Average"])
+print("Topper:", topper["Name"])
+print("Highest Average:", topper["Average"])
